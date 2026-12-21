@@ -35,6 +35,9 @@ jobs:
           unzip -q "$RUNNER_TEMP/fox-english/fox-english-expo (5).zip" -d "$RUNNER_TEMP/fox-english"
           echo "APP_DIR=$RUNNER_TEMP/fox-english/fox-english-expo" >> "$GITHUB_ENV"
 
+      - name: Correct license file extension for TypeScript
+        run: mv "$APP_DIR/src/chess/LICENSE-chess.js" "$APP_DIR/src/chess/LICENSE-chess.txt"
+
       - name: Install dependencies
         working-directory: ${{ env.APP_DIR }}
         run: npm ci
