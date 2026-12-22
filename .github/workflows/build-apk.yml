@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing tag to publish the APK against
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -48,5 +54,6 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          name: Fox English ${{ github.ref_name }}
+          name: Fox English ${{ inputs.release_tag || github.ref_name }}
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
           files: build/fox-english-expo/android/app/build/outputs/apk/release/app-release.apk
